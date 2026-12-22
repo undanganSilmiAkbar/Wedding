@@ -1,0 +1,20 @@
+from pathlib import Path
+src = Path("/mnt/data/undangan-akbar-silmi-updated.html")
+dst = Path("/mnt/data/undangan-akbar-silmi-lokasi.html")
+html = src.read_text(encoding="utf-8")
+
+old = '<p style="font-size:11px;margin-top:26px;color:#a08079">Venue details will be shared by the couple.</p><button class="btn" onclick="saveDate()">＋ Save the Date</button>'
+new = '''<div class="location-card" style="max-width:560px;margin:28px auto 18px;padding:24px 18px;background:#fffaf4;border:1px solid var(--line)">
+<div class="kicker">Join Us at Our Venue</div>
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500;color:#8f6b67;margin:4px 0 12px">Wedding Location</h3>
+<p style="font-size:12px;margin:0 0 16px;color:#8b7770">We look forward to celebrating this special day with you.</p>
+<a class="btn" href="https://maps.app.goo.gl/XPVW4eAfGq84RoNN8?g_st=ic" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">⌖ VIEW LOCATION ON GOOGLE MAPS</a>
+</div>
+<button class="btn" onclick="saveDate()">＋ Save the Date</button>'''
+if old not in html:
+    raise SystemExit("Target venue text not found; no changes made.")
+html = html.replace(old, new, 1)
+dst.write_text(html, encoding="utf-8")
+print(f"Saved {dst} ({dst.stat().st_size} bytes)")
+print("Map URL present:", "https://maps.app.goo.gl/XPVW4eAfGq84RoNN8?g_st=ic" in html)
+print("Button present:", "VIEW LOCATION ON GOOGLE MAPS" in html)
